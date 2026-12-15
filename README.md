@@ -101,9 +101,9 @@ assigned to a split, so no entity or lookalike group straddles it (no leakage).
 ## Who built what
 | member | parts |
 |---|---|
-| _Member A (@github-handle)_ | _fill in: e.g. data generator, split, DATA.md_ |
-| _Member B (@github-handle)_ | _fill in: e.g. blocking, features, model, clustering, evaluation_ |
-| _Member C (@github-handle)_ | _fill in: e.g. PostgreSQL schema/indexes/plans, API, UI, tests, CI_ |
+| Valeti Bhaskara Rao (@Bhaskarbhasa) | Data generator, sealed split, DATA.md, docs, README |
+| Shruti Shri A (@Shrutishri1001) | Blocking, features, LightGBM model, clustering, evaluation, error analysis |
+| Babyrani Waikhom (@babyrani4waikhom) | PostgreSQL schema/indexes/query plans, FastAPI, UI, tests, deployment |
 
 ## Deploy
 `docker build -t pm . && docker run -p 8000:8000 -e PM_STORE=memory pm` serves the API from the committed demo sample with
