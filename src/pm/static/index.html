@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Patient Record Matching</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#14213d;--mut:#5c6b80;--line:#dde3ec;--acc:#e8590c;--ok:#2b8a3e;--warn:#e67700;--bg:#f6f8fb}
+*{box-sizing:border-box}body{font:14px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:14px 24px;display:flex;gap:16px;align-items:baseline}
+header h1{font-size:18px;margin:0}header span{color:#aab6c8;font-size:12px}
+main{max-width:1100px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:340px 1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
+label{display:block;font-size:12px;color:var(--mut);margin-top:8px}
+input,select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:5px;font:inherit}
+button{border:0;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer;background:var(--ink);color:#fff;margin:10px 6px 0 0}
+button.alt{background:var(--acc)}button.ghost{background:#eef1f6;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;color:var(--mut)}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#eef1f6}.ok{background:#d3f9d8;color:var(--ok)}.warn{background:#fff3bf;color:var(--warn)}
+ul{margin:4px 0 0 16px;padding:0;color:var(--mut)}.tabs button{margin:0 6px 10px 0}.mut{color:var(--mut)}pre{white-space:pre-wrap;background:#f1f3f5;padding:8px;border-radius:6px}
+</style></head><body>
+<header><h1>Patient Record Matching</h1><span id="ver"></span></header>
+<main>
+<section class="card"><b>Incoming record</b>
+<label>Source system</label><select id="source"><option value="5">5 - patient portal</option><option value="1">1 - hospital EHR</option><option value="2">2 - clinic ("LAST, FIRST")</option><option value="3">3 - lab</option><option value="4">4 - pharmacy</option></select>
+<label>Name (full, as the source writes it)</label><input id="full_name" placeholder="Jon A. Smith or SMITH, JON">
+<label>First / last (sources 1 and 3)</label><div style="display:flex;gap:6px"><input id="first_name" placeholder="first"><input id="last_name" placeholder="last"></div>
+<label>Date of birth (as written)</label><input id="dob_raw" placeholder="March 4, 1985 / 1985-03-04 / 03/04/1985">
+<label>Sex</label><input id="sex_raw" placeholder="M / F">
+<label>Phone</label><input id="phone_raw" placeholder="(555) 123-4567">
+<label>Street address</label><input id="address_raw" placeholder="12 Maple St">
+<div style="display:flex;gap:6px"><div><label>City</label><input id="city"></div><div><label>ZIP</label><input id="zip"></div></div>
+<label>Insurance (partial)</label><input id="insurance_raw" placeholder="XXXXXX5678">
+<label>E-mail</label><input id="email">
+<button onclick="doMatch()">Find matches</button><button class="alt" onclick="doIngest()">Ingest &amp; link</button>
+</section>
+<section>
+<div class="tabs"><button class="ghost" onclick="show('res')">Result</button><button class="ghost" onclick="loadQ()">Review queue</button></div>
+<div class="card" id="out"><span class="mut">Enter a record and press <b>Find matches</b>. Nothing is stored by that button.</span></div>
+</section></main>
+<script>
+const F=['source','full_name','first_name','last_name','dob_raw','sex_raw','phone_raw','address_raw','city','zip','insurance_raw','email'];
+const out=document.getElementById('out');
+function body(){const o={};F.forEach(k=>{const v=document.getElementById(k).value.trim();o[k]=k==='source'?+v:v});return o}
+async function call(p,m='GET',b){const r=await fetch(p,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const j=await r.json();if(!r.ok)throw new Error(JSON.stringify(j.detail||j));return j}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function reasons(r){return '<ul>'+(r||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
+async function doMatch(){try{const j=await call('/match?top=8','POST',body());
+ out.innerHTML=`<b>Decision if ingested:</b> <span class="pill ${j.decision_if_ingested=='link_to_existing'?'ok':'warn'}">${j.decision_if_ingested}</span>
+ <span class="mut"> &middot; link &ge; ${j.thresholds.link}, review &ge; ${j.thresholds.review_lo} &middot; model ${j.model_version}</span>
+ <p class="mut">Normalised: ${esc(JSON.stringify(j.normalized))}</p>
+ <table><tr><th>Entity</th><th>Score</th><th>Best record</th><th>Auto-link</th><th>Why</th></tr>`+
+ j.matches.map(m=>`<tr><td>${m.entity_id}</td><td>${m.score}</td><td>${m.best_record_id}</td><td>${m.auto_link_eligible?'<span class="pill ok">yes</span>':'<span class="pill">no</span>'}</td><td>${reasons(m.reasons)}</td></tr>`).join('')+'</table>'+(j.matches.length?'':'<p>No candidate entities found.</p>')}catch(e){out.innerHTML='<pre>'+esc(e.message)+'</pre>'}}
+async function doIngest(){try{const j=await call('/records','POST',body());out.innerHTML='<b>Ingested.</b><pre>'+esc(JSON.stringify(j,null,2))+'</pre>'}catch(e){out.innerHTML='<pre>'+esc(e.message)+'</pre>'}}
+async function loadQ(){try{const j=await call('/review-queue?limit=25');out.innerHTML=`<b>Review queue</b> (${j.count} shown, most uncertain first)<table><tr><th>#</th><th>Records</th><th>Score</th><th>Kind</th><th>Reasons</th><th></th></tr>`+
+ j.items.map(i=>`<tr><td>${i.review_id}</td><td>${i.record_id_a} / ${i.record_id_b}</td><td>${(+i.score).toFixed(3)}</td><td>${i.kind}</td><td>${reasons(i.reasons)}</td><td><button onclick="res(${i.review_id},'match')">same</button><button class="ghost" onclick="res(${i.review_id},'distinct')">different</button></td></tr>`).join('')+'</table>'}catch(e){out.innerHTML='<pre>'+esc(e.message)+'</pre>'}}
+async function res(id,r){await call(`/review/${id}/resolve`,'POST',{resolution:r});loadQ()}
+function show(){}
+call('/version').then(v=>document.getElementById('ver').textContent=`model ${v.model_version} · commit ${v.git_sha}`).catch(()=>{});
+</script></body></html>
