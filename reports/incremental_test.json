@@ -1,0 +1,63 @@
+{
+  "split": "test",
+  "model_version": "gbm-c45466d9",
+  "records": {
+    "base": 34863,
+    "src5": 2727,
+    "late": 2410
+  },
+  "A_sources_1_4": {
+    "precision": 0.9916864022103808,
+    "recall": 0.9838228095937347,
+    "f1": 0.9877389552312152,
+    "pred_pairs": 40536,
+    "true_pairs": 40860,
+    "tp_pairs": 40199,
+    "seconds": 8.6
+  },
+  "B_plus_source5_full_rerun": {
+    "precision": 0.9917064111762968,
+    "recall": 0.9836933768734824,
+    "f1": 0.9876836419428738,
+    "pred_pairs": 47386,
+    "true_pairs": 47772,
+    "tp_pairs": 46993,
+    "seconds": 10.2
+  },
+  "C_incremental_late_batch": {
+    "precision": 0.9920203453550301,
+    "recall": 0.9821917308323906,
+    "f1": 0.9870815722157533,
+    "pred_pairs": 54263,
+    "true_pairs": 54806,
+    "tp_pairs": 53830,
+    "seconds": 48.9,
+    "ms_per_record": 20.3,
+    "decisions": {
+      "auto": 2360,
+      "new_entity": 50
+    },
+    "review_items": 115
+  },
+  "D_full_rerun_everything": {
+    "precision": 0.992603359767429,
+    "recall": 0.9843265335912127,
+    "f1": 0.9884476203563739,
+    "pred_pairs": 54349,
+    "true_pairs": 54806,
+    "tp_pairs": 53947,
+    "seconds": 10.5
+  },
+  "late_pairs_only": {
+    "incremental": {
+      "precision": 0.9941835102515632,
+      "recall": 0.9719931760022746,
+      "f1": 0.9829631227086478
+    },
+    "full_rerun": {
+      "precision": 0.9946777905638665,
+      "recall": 0.9830821723059425,
+      "f1": 0.9888459888459888
+    }
+  }
+}

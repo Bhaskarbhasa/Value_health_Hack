@@ -1,0 +1,63 @@
+{
+  "split": "dev",
+  "model_version": "gbm-c45466d9",
+  "records": {
+    "base": 17419,
+    "src5": 1383,
+    "late": 1212
+  },
+  "A_sources_1_4": {
+    "precision": 0.9964610469402801,
+    "recall": 0.9842695538185172,
+    "f1": 0.9903277807630306,
+    "pred_pairs": 20345,
+    "true_pairs": 20597,
+    "tp_pairs": 20273,
+    "seconds": 7.7
+  },
+  "B_plus_source5_full_rerun": {
+    "precision": 0.997176331759946,
+    "recall": 0.984480319547308,
+    "f1": 0.9907876554583142,
+    "pred_pairs": 23728,
+    "true_pairs": 24034,
+    "tp_pairs": 23661,
+    "seconds": 7.1
+  },
+  "C_incremental_late_batch": {
+    "precision": 0.9971078162181951,
+    "recall": 0.9830361654515267,
+    "f1": 0.9900219916032059,
+    "pred_pairs": 27315,
+    "true_pairs": 27706,
+    "tp_pairs": 27236,
+    "seconds": 21.6,
+    "ms_per_record": 17.9,
+    "decisions": {
+      "auto": 1190,
+      "new_entity": 22
+    },
+    "review_items": 43
+  },
+  "D_full_rerun_everything": {
+    "precision": 0.9973316762921266,
+    "recall": 0.9848047354363676,
+    "f1": 0.9910286212407381,
+    "pred_pairs": 27358,
+    "true_pairs": 27706,
+    "tp_pairs": 27285,
+    "seconds": 6.1
+  },
+  "late_pairs_only": {
+    "incremental": {
+      "precision": 0.9966545860050181,
+      "recall": 0.9735838779956427,
+      "f1": 0.9849841575974653
+    },
+    "full_rerun": {
+      "precision": 0.9972383319524993,
+      "recall": 0.9833877995642701,
+      "f1": 0.9902646373234608
+    }
+  }
+}

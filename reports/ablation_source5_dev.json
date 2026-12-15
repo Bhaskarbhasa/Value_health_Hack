@@ -1,0 +1,16 @@
+{
+  "model_without_source5": "gbm-e2e2772d",
+  "production_model": "gbm-c45466d9",
+  "trained_without_source5": {
+    "precision": 0.9975405804230202,
+    "recall": 0.9820823244552058,
+    "f1": 0.9897510980966325,
+    "true_pairs_with_src5": 4130
+  },
+  "trained_with_source5(production)": {
+    "precision": 0.9975448072673705,
+    "recall": 0.9837772397094431,
+    "f1": 0.9906131902962331,
+    "true_pairs_with_src5": 4130
+  }
+}

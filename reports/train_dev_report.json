@@ -1,0 +1,88 @@
+{
+  "model_version": "gbm-c45466d9",
+  "pair_level": {
+    "rules@0.5": {
+      "precision": 0.9898120124472484,
+      "recall": 0.8380856132245723,
+      "f1": 0.9076517150390813
+    },
+    "gbm@0.5": {
+      "precision": 0.9957723820569419,
+      "recall": 0.9606583411535408,
+      "f1": 0.9779002480017046
+    }
+  },
+  "entity_level": {
+    "exact_name_dob_baseline": {
+      "precision": 1.0,
+      "recall": 0.37071392478163573,
+      "f1": 0.5409063380467124,
+      "pred_pairs": 10271,
+      "true_pairs": 27706,
+      "tp_pairs": 10271
+    },
+    "rules_cc@0.5": {
+      "precision": 0.9718354682154507,
+      "recall": 0.8817584638706417,
+      "f1": 0.924608280977973,
+      "pred_pairs": 25138,
+      "true_pairs": 27706,
+      "tp_pairs": 24430
+    },
+    "gbm_cc@0.5": {
+      "precision": 0.9807085484796328,
+      "recall": 0.9871507976611564,
+      "f1": 0.9839191279634494,
+      "pred_pairs": 27888,
+      "true_pairs": 27706,
+      "tp_pairs": 27350
+    },
+    "gbm_cc@0.7": {
+      "precision": 0.9852792610766344,
+      "recall": 0.9856348805312929,
+      "f1": 0.9854570387210856,
+      "pred_pairs": 27716,
+      "true_pairs": 27706,
+      "tp_pairs": 27308
+    },
+    "gbm_cc@0.9": {
+      "precision": 0.9935509875050383,
+      "recall": 0.9786688803869198,
+      "f1": 0.9860537847518955,
+      "pred_pairs": 27291,
+      "true_pairs": 27706,
+      "tp_pairs": 27115
+    },
+    "gbm_constrained(best)": {
+      "precision": 0.9973316762921266,
+      "recall": 0.9848047354363676,
+      "f1": 0.9910286212407381,
+      "pred_pairs": 27358,
+      "true_pairs": 27706,
+      "tp_pairs": 27285,
+      "link": 0.4,
+      "veto": 0.05,
+      "avg": 0.0
+    }
+  },
+  "band_0.05": {
+    "pairs": 329,
+    "positive_rate": 0.5197568389057751
+  },
+  "band_0.1": {
+    "pairs": 239,
+    "positive_rate": 0.5774058577405857
+  },
+  "band_0.15": {
+    "pairs": 185,
+    "positive_rate": 0.6486486486486487
+  },
+  "band_0.2": {
+    "pairs": 139,
+    "positive_rate": 0.697841726618705
+  },
+  "band_0.3": {
+    "pairs": 72,
+    "positive_rate": 0.6944444444444444
+  }
+}
