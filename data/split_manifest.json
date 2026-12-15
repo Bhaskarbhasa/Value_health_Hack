@@ -1,0 +1,23 @@
+{
+  "seed": 20260101,
+  "target": {
+    "test": 40000,
+    "dev": 20000
+  },
+  "counts": {
+    "test": 40000,
+    "dev": 20014,
+    "train": 132125
+  },
+  "files": {
+    "train.csv": "6859c9e0c6004f3db6b12564d0b7ba0c5aa80744de3cc5b81ecb587a97c7aa4b",
+    "truth_train.csv": "229df1a84bcbcdc20f1d827ab81b2aea1ed3c5e86aab6c2998a6770d4dbdca66",
+    "dev.csv": "769a94e990463602a113731bd9f1b04fe09550f6291d0718a9d06ad9f8e7155d",
+    "truth_dev.csv": "ecd5bcaa71b782aa02ff79aa14e5ca3a0133b86502e01700697d31142671024d",
+    "test.csv": "96039c5a46336d48e59387cdf72eb12a53aff6d155452403be412def468d72c6",
+    "truth_test.csv": "da2ecec83d70251888b125089ea7fc93e06f501501231c4e13f6a5b09b783aa8"
+  },
+  "train_entities": 45341,
+  "dev_entities": 6876,
+  "test_entities": 13784
+}
